@@ -1,0 +1,12 @@
+{
+  "name": "Culture AI Design",
+  "id": "123456789",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["*"],
+    "reasoning": "This plugin needs to access an external AI server to analyze images and generate designs."
+  }
+}

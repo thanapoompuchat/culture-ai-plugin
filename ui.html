@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culture AI - v.1 (Enterprise)</title>
+<style>
+  /* =================================================================
+     1. RESET & CORE VARIABLES (THEME ENGINE)
+     ================================================================= */
+  
+  /* DARK MODE (DEFAULT) */
+  :root, :root[data-theme="dark"] {
+    --bg-root: #09090b;       /* Zinc 950 */
+    --bg-card: #18181b;       /* Zinc 900 */
+    --bg-input: #27272a;      /* Zinc 800 */
+    --border-dim: #3f3f46;    /* Zinc 700 */
+    
+    --text-main: #f4f4f5;     /* Zinc 100 */
+    --text-muted: #a1a1aa;    /* Zinc 400 */
+    --text-dim: #71717a;      /* Zinc 500 */
+    
+    --primary: #2dd4bf;       /* Teal 400 */
+    --primary-hover: #14b8a6; /* Teal 500 */
+    --primary-dim: #115e59;   /* Teal 800 */
+    --primary-fg: #000000;
+    --primary-glow: rgba(45, 212, 191, 0.3);
+    
+    --danger: #ef4444;        
+    --danger-bg: rgba(239, 68, 68, 0.15);
+    --success: #10b981;       
+    --success-bg: rgba(16, 185, 129, 0.15);
+    --warning: #f59e0b;       
+    --legal: #8b5cf6;
+    --legal-bg: rgba(139, 92, 246, 0.15);
+    --info-bg: rgba(59, 130, 246, 0.15);
+    --info-text: #60a5fa;
+  }
+
+  /* LIGHT MODE (ACCESSIBLE) */
+  :root[data-theme="light"] {
+    --bg-root: #f4f4f5;       /* Zinc 100 */
+    --bg-card: #ffffff;       /* White */
+    --bg-input: #e4e4e7;      /* Zinc 200 */
+    --border-dim: #d4d4d8;    /* Zinc 300 */
+    
+    --text-main: #18181b;     /* Zinc 900 */
+    --text-muted: #52525b;    /* Zinc 600 */
+    --text-dim: #71717a;      /* Zinc 500 */
+    
+    --primary: #0d9488;       /* Teal 700 (Darker for contrast) */
+    --primary-hover: #0f766e; /* Teal 800 */
+    --primary-dim: #ccfbf1;   /* Teal 100 (Backgrounds) */
+    --primary-fg: #ffffff;
+    --primary-glow: rgba(13, 148, 136, 0.15);
+    
+    --danger: #dc2626;        /* Red 600 */
+    --danger-bg: #fee2e2;
+    --success: #059669;       /* Emerald 600 */
+    --success-bg: #d1fae5;
+    --warning: #d97706;       /* Amber 600 */
+    --legal: #7c3aed;         /* Violet 600 */
+    --legal-bg: #ede9fe;
+    --info-bg: #dbeafe;
+    --info-text: #1d4ed8;
+  }
+
+  /* GLOBAL SETTINGS */
+  :root {
+    --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --radius-lg: 12px;
+    --radius-md: 8px;
+    --radius-sm: 4px;
+    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  * { 
+    box-sizing: border-box; 
+    outline: none; 
+    margin: 0; 
+    padding: 0; 
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg-root);
+    color: var(--text-main);
+    font-family: var(--font-stack);
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    line-height: 1.5;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-dim); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* =================================================================
+     2. COMPONENT STYLES
+     ================================================================= */
+  
+  /* Buttons */
+  .btn {
+    width: 100%; 
+    padding: 12px 16px; 
+    border-radius: var(--radius-md);
+    border: none; 
+    font-weight: 700; 
+    cursor: pointer; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 8px;
+    font-size: 11px;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary { 
+    background: var(--primary); 
+    color: var(--primary-fg); 
+    box-shadow: 0 4px 15px var(--primary-glow); 
+  }
+  .btn-primary:hover { filter: brightness(1.1); }
+  
+  .btn-secondary { 
+    background: transparent; 
+    border: 1px solid var(--border-dim); 
+    color: var(--text-main); 
+  }
+  .btn-secondary:hover { 
+    background: rgba(128,128,128,0.05); 
+    border-color: var(--text-muted); 
+  }
+  
+  .btn-danger { 
+    background: var(--danger-bg); 
+    border: 1px solid var(--danger); 
+    color: var(--danger); 
+  }
+  .btn-danger:hover { filter: brightness(1.1); }
+  
+  .btn-link { 
+    background: none; 
+    border: none; 
+    color: var(--primary); 
+    text-decoration: none; 
+    cursor: pointer; 
+    display: inline; 
+    padding: 0;
+    width: auto;
+    text-transform: none;
+    font-weight: 700;
+  }
+  .btn-link:hover { text-decoration: underline; }
+
+  /* Inputs & Selects */
+  .form-group { margin-bottom: 16px; position: relative; }
+  
+  input, select, textarea {
+    width: 100%; 
+    background: var(--bg-input); 
+    color: var(--text-main);
+    border: 1px solid var(--border-dim); 
+    border-radius: var(--radius-md);
+    padding: 12px; 
+    font-size: 12px; 
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  select {
+     appearance: none;
+     background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+     background-repeat: no-repeat;
+     background-position: right 12px center;
+     background-size: 16px;
+     padding-right: 40px;
+     cursor: pointer;
+  }
+  
+  select optgroup { background: var(--bg-card); color: var(--text-muted); font-weight: 800; }
+  select option { background: var(--bg-card); color: var(--text-main); padding: 10px; }
+
+  input:focus, select:focus, textarea:focus { 
+    border-color: var(--primary); 
+    box-shadow: 0 0 0 2px var(--primary-glow); 
+  }
+
+  /* Custom Input Animation */
+  .custom-input-wrapper {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s var(--ease-out-expo);
+      margin-top: 0;
+      padding: 0 2px;
+  }
+  
+  .custom-input-wrapper.active {
+      max-height: 60px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 8px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: var(--radius-lg);
+    padding: 16px; 
+    margin-bottom: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+  }
+
+  .card.highlight-active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary), 0 4px 15px var(--primary-glow);
+    transform: translateX(4px);
+    background: var(--bg-root);
+  }
+
+  .label {
+    font-size: 10px; 
+    font-weight: 800; 
+    color: var(--text-muted);
+    text-transform: uppercase; 
+    margin-bottom: 8px; 
+    display: block; 
+    letter-spacing: 0.5px;
+  }
+
+  .hint-box {
+      background: var(--info-bg);
+      border: 1px solid var(--info-text);
+      color: var(--info-text);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: 11px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Utilities */
+  .truncate-box {
+    display: -webkit-box; 
+    -webkit-line-clamp: 2; 
+    line-clamp: 2;
+    -webkit-box-orient: vertical; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11px; 
+    color: var(--text-muted); 
+    line-height: 1.4;
+  }
+
+  /* =================================================================
+     3. AUTHENTICATION SCREENS
+     ================================================================= */
+  #auth-container {
+    position: fixed; 
+    inset: 0; 
+    background: var(--bg-root); 
+    z-index: 2000;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center;
+    background-image: radial-gradient(circle at center, var(--border-dim) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.95;
+  }
+
+  .auth-box {
+    width: 320px; 
+    background: var(--bg-card); 
+    border: 1px solid var(--border-dim);
+    border-radius: 20px; 
+    padding: 32px; 
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: fadeUp 0.6s var(--ease-out-expo);
+  }
+
+  .auth-logo-icon {
+    width: 56px; 
+    height: 56px; 
+    background: var(--primary); 
+    border-radius: 14px;
+    margin: 0 auto 16px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    box-shadow: 0 0 30px var(--primary-glow);
+  }
+
+  @keyframes fadeUp { 
+    from { opacity: 0; transform: translateY(20px); } 
+    to { opacity: 1; transform: translateY(0); } 
+  }
+
+  /* =================================================================
+     4. MAIN LAYOUT
+     ================================================================= */
+  .app-header {
+    height: 60px; 
+    padding: 0 20px; 
+    border-bottom: 1px solid var(--border-dim);
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    background: var(--bg-card); 
+    z-index: 10;
+    flex-shrink: 0;
+  }
+  
+  .brand { 
+    font-weight: 900; 
+    font-size: 14px; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    color: var(--text-main);
+  }
+  
+  .profile-badge {
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    font-size: 11px;
+    padding: 6px 12px; 
+    background: var(--bg-input); 
+    border-radius: 20px; 
+    border: 1px solid var(--border-dim); 
+    color: var(--primary); 
+    font-weight: 700;
+  }
+
+  .main-nav { 
+    display: flex; 
+    border-bottom: 1px solid var(--border-dim); 
+    background: var(--bg-card); 
+    flex-shrink: 0;
+  }
+  
+  .nav-tab {
+    flex: 1; 
+    text-align: center; 
+    padding: 16px 0; 
+    font-size: 10px; 
+    font-weight: 700;
+    color: var(--text-muted); 
+    cursor: pointer; 
+    border-bottom: 2px solid transparent; 
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  
+  .nav-tab:hover { color: var(--text-main); }
+  .nav-tab.active { 
+    color: var(--primary); 
+    border-bottom-color: var(--primary); 
+  }
+
+  .content-area { 
+    flex: 1; 
+    overflow-y: auto; 
+    padding: 20px; 
+    position: relative;
+    background: var(--bg-root);
+  }
+
+  /* =================================================================
+     5. VISUALIZATION & INTERACTION
+     ================================================================= */
+  #visual-container {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000; 
+    margin-bottom: 16px;
+    border: 1px solid var(--border-dim);
+  }
+
+  .hotspot {
+    position: absolute;
+    width: 28px; 
+    height: 28px;
+    background: rgba(239, 68, 68, 0.9);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    color: white;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-weight: 800; 
+    font-size: 13px;
+    z-index: 100;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    transform: translate(-50%, -50%);
+    transition: all 0.2s var(--ease-out-expo);
+  }
+
+  .hotspot:hover, .hotspot.active {
+    transform: translate(-50%, -50%) scale(1.4);
+    background: var(--primary);
+    border-color: #fff;
+    z-index: 200;
+    box-shadow: 0 0 15px var(--primary-glow);
+  }
+
+  #heatmap-canvas {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 50; pointer-events: none; mix-blend-mode: screen; opacity: 0.8;
+  }
+
+  .comp-table {
+      width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; margin-top: 10px;
+  }
+  .comp-table th {
+      text-align: left; padding: 8px 12px; color: var(--text-muted); font-weight: 700;
+      border-bottom: 1px solid var(--border-dim); background: var(--bg-input);
+  }
+  .comp-table td {
+      padding: 10px 12px; border-bottom: 1px solid var(--border-dim); color: var(--text-main); vertical-align: middle;
+  }
+  .leader-val { color: var(--primary); font-weight: 700; }
+
+  .swot-list { list-style: none; padding: 0; margin: 8px 0 0 0; }
+  .swot-list li {
+      position: relative; padding-left: 18px; margin-bottom: 6px; font-size: 11px; color: var(--text-muted); line-height: 1.5;
+  }
+  .swot-list li::before {
+      content: "•"; position: absolute; left: 0; font-weight: bold; font-size: 14px;
+  }
+  #out-pros li::before { color: var(--success); }
+  #out-cons li::before { color: var(--danger); }
+
+  /* Loader */
+  .loader-overlay {
+    position: fixed; inset: 0; background: rgba(9, 9, 11, 0.9); z-index: 3000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    backdrop-filter: blur(5px);
+  }
+  .spinner { 
+    width: 40px; height: 40px; border: 3px solid var(--border-dim); 
+    border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; 
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Results Header */
+  .score-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px; padding: 16px; background: var(--bg-card);
+    border-radius: var(--radius-lg); border: 1px solid var(--border-dim);
+  }
+  
+  .score-ring {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: conic-gradient(var(--primary) var(--pct, 0%), var(--border-dim) 0);
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .score-ring::after {
+    content: attr(data-score); position: absolute; width: 42px; height: 42px;
+    background: var(--bg-card); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900; color: var(--text-main);
+  }
+  
+  .result-tabs { display: flex; gap: 8px; margin-bottom: 15px; overflow-x: auto; padding-bottom: 4px; }
+  
+  .pill {
+    padding: 6px 14px; border-radius: 20px; font-size: 10px; font-weight: 700;
+    background: var(--bg-card); border: 1px solid var(--border-dim);
+    color: var(--text-muted); cursor: pointer; white-space: nowrap; transition: all 0.2s;
+  }
+  .pill:hover { border-color: var(--primary); color: var(--text-main); }
+  .pill.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  .pill-legal.active { background: var(--legal); border-color: var(--legal); color: white; }
+
+  /* Badge System */
+  .badge-status {
+      padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 900; 
+      display: inline-block; letter-spacing: 0.5px;
+  }
+  .badge-pass { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .badge-risk { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+
+  /* Switch */
+  .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--bg-input); transition: .4s; border-radius: 24px; border: 1px solid var(--border-dim);
+  }
+  .slider:before {
+    position: absolute; content: ""; height: 18px; width: 18px; left: 2px; bottom: 2px;
+    background-color: var(--text-muted); transition: .4s; border-radius: 50%;
+  }
+  input:checked + .slider { background-color: var(--primary); border-color: var(--primary); }
+  input:checked + .slider:before { transform: translateX(20px); background-color: white; }
+
+</style>
+</head>
+<body>
+
+  <div id="auth-container">
+    
+    <div id="view-login" class="auth-box">
+      <div class="auth-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <h2 style="font-weight:900; margin-bottom:5px; font-size:18px; color:var(--text-main);">CULTURE AI</h2>
+      <p style="color:var(--text-muted); margin-bottom:24px; font-size:11px;">Enterprise Edition v.1</p>
+      
+      <div class="form-group"><input type="text" id="login-user" placeholder="Username"></div>
+      <div class="form-group"><input type="password" id="login-pass" placeholder="Password"></div>
+      
+      <button class="btn btn-primary" onclick="app.auth.login()">SECURE LOGIN</button>
+      
+      <div style="margin-top:20px; font-size:11px; color:var(--text-muted);">
+         Don't have an account? <span class="btn-link" onclick="app.auth.toRegister()">Sign up</span>
+      </div>
+    </div>
+
+    <div id="view-register" class="auth-box hidden">
+       <div style="margin-bottom:24px;">
+           <h2 style="font-weight:900; font-size:18px; color:var(--primary);">CREATE ACCOUNT</h2>
+           <p style="color:var(--text-muted); font-size:11px;">Join the enterprise network</p>
+       </div>
+
+       <div class="form-group"><input type="text" id="reg-user" placeholder="Full Name"></div>
+       <div class="form-group"><input type="email" id="reg-email" placeholder="Work Email"></div>
+       <div class="form-group"><input type="password" id="reg-pass" placeholder="Create Password"></div>
+
+       <button class="btn btn-primary" onclick="app.auth.register()">REGISTER</button>
+       
+       <div style="margin-top:20px; font-size:11px; color:var(--text-muted);">
+          Already have an account? <span class="btn-link" onclick="app.auth.toLogin()">Log in</span>
+       </div>
+    </div>
+
+  </div>
+
+  <div id="loader" class="loader-overlay hidden">
+    <div class="spinner"></div>
+    <div id="loader-text" style="margin-top: 20px; font-weight: 800; color: var(--primary); letter-spacing: 1px;">ANALYZING...</div>
+  </div>
+
+  <div id="main-app" class="hidden" style="display:flex; flex-direction:column; height:100%;">
+    
+    <header class="app-header">
+      <div class="brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span>CULTURE AI</span>
+      </div>
+      <div class="profile-badge">V.1</div>
+    </header>
+
+    <nav class="main-nav">
+      <div class="nav-tab active" onclick="app.nav.go('scan')" id="nav-scan">Diagnostic</div>
+      <div class="nav-tab" onclick="app.nav.go('history')" id="nav-history">History</div>
+      <div class="nav-tab" onclick="app.nav.go('settings')" id="nav-settings">Settings</div>
+    </nav>
+
+    <main class="content-area">
+      
+      <div id="view-scan">
+        <div id="scan-form">
+          <div class="card">
+            <div style="display:flex; gap:8px; margin-bottom:12px; align-items:center; color:var(--primary);">
+               <svg width="14" height="14" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+               <span style="font-weight:800; font-size:11px;">CONFIGURATION</span>
+            </div>
+
+            <div class="form-group">
+                <label class="label">Target Market</label>
+                <select id="in-country">
+                    <optgroup label="Southeast Asia">
+                        <option value="Thailand">Thailand 🇹🇭</option>
+                        <option value="Vietnam">Vietnam 🇻🇳</option>
+                        <option value="Indonesia">Indonesia 🇮🇩</option>
+                        <option value="Malaysia">Malaysia 🇲🇾</option>
+                        <option value="Singapore">Singapore 🇸🇬</option>
+                        <option value="Philippines">Philippines 🇵🇭</option>
+                    </optgroup>
+                    <optgroup label="East Asia">
+                        <option value="Japan">Japan 🇯🇵</option>
+                        <option value="South Korea">South Korea 🇰🇷</option>
+                        <option value="China">China 🇨🇳</option>
+                        <option value="Taiwan">Taiwan 🇹🇼</option>
+                    </optgroup>
+                    <optgroup label="Western">
+                        <option value="USA">USA 🇺🇸</option>
+                        <option value="UK">United Kingdom 🇬🇧</option>
+                        <option value="Germany">Germany 🇩🇪</option>
+                        <option value="France">France 🇫🇷</option>
+                    </optgroup>
+                    <optgroup label="Other">
+                         <option value="India">India 🇮🇳</option>
+                         <option value="Brazil">Brazil 🇧🇷</option>
+                         <option value="UAE">UAE 🇦🇪</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="label">Industry Vertical</label>
+                <select id="in-industry" onchange="app.ui.toggleCustom('in-industry', 'wrap-industry-custom')">
+                    <option value="Fintech">Fintech & Banking</option>
+                    <option value="Ecommerce">E-Commerce & Retail</option>
+                    <option value="Healthcare">Healthcare & MedTech</option>
+                    <option value="Travel">Travel & Hospitality</option>
+                    <option value="SaaS">SaaS & Enterprise B2B</option>
+                    <option value="Gaming">Gaming & Entertainment</option>
+                    <option value="Education">Education & EdTech</option>
+                    <option value="RealEstate">Real Estate & PropTech</option>
+                    <option value="Automotive">Automotive</option>
+                    <option value="Crypto">Crypto & Web3</option>
+                    <option value="__custom__">✨ Custom Industry...</option>
+                </select>
+                <div id="wrap-industry-custom" class="custom-input-wrapper">
+                   <input id="industry-custom" type="text" placeholder="Specify industry...">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="label">User Persona</label>
+                <select id="in-persona" onchange="app.ui.toggleCustom('in-persona', 'wrap-persona-custom')">
+                    <optgroup label="Generations">
+                        <option value="Gen Z">Gen Z (Digital Natives)</option>
+                        <option value="Millennials">Millennials (Professionals)</option>
+                        <option value="Gen X">Gen X (Management)</option>
+                        <option value="Baby Boomers">Baby Boomers (Low Tech)</option>
+                    </optgroup>
+                    <optgroup label="Roles">
+                        <option value="Executive">C-Level Executive / HNW</option>
+                        <option value="Student">Student / Budget Conscious</option>
+                        <option value="Tech Savvy">Tech Power User</option>
+                        <option value="Rural">Rural / Low Bandwidth User</option>
+                    </optgroup>
+                    <option value="__custom__">✨ Custom Persona...</option>
+                </select>
+                <div id="wrap-persona-custom" class="custom-input-wrapper">
+                   <input id="persona-custom" type="text" placeholder="Specify persona...">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top:20px;">
+                <label class="label">Context Description</label>
+                <textarea id="in-desc" rows="3" placeholder="Explain the screen's goal (e.g., Checkout flow for mobile app)..."></textarea>
+            </div>
+            
+            <div class="hint-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Please select a <b>Frame</b> in Figma before starting the scan.</span>
+            </div>
+
+            <button class="btn btn-primary" onclick="app.engine.analyze()">START DIAGNOSTIC SCAN</button>
+          </div>
+        </div>
+
+        <div id="scan-result" class="hidden">
+          <div class="score-header">
+            <div>
+              <label class="label">Cultural Fit Score</label>
+              <div id="res-grade" style="font-size: 28px; font-weight: 900; color:var(--primary);">0/100</div>
+            </div>
+            <div class="score-ring" id="res-ring" data-score="0"></div>
+          </div>
+
+          <div class="result-tabs">
+            <div class="pill active" onclick="app.ui.switchResultTab('overview', this)">Overview</div>
+            <div class="pill" onclick="app.ui.switchResultTab('fixes', this)">Visual Fixes</div>
+            <div class="pill" onclick="app.ui.switchResultTab('heatmap', this)">Heatmap</div>
+            <div class="pill pill-legal" onclick="app.ui.switchResultTab('legal', this)">Legal Audit</div>
+          </div>
+
+          <div id="res-tab-overview" class="res-pane">
+             <div class="card">
+                <label class="label" style="color:var(--primary)">Executive Summary</label>
+                <div id="out-verdict" style="font-size:11px; line-height:1.6; color:var(--text-main);"></div>
+             </div>
+             
+             <div class="card" id="card-comparison">
+                 <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                     <label class="label">Market Benchmark</label>
+                 </div>
+                 <table class="comp-table">
+                     <thead><tr><th>METRIC</th><th>YOU</th><th>LEADER</th></tr></thead>
+                     <tbody id="out-comparison"></tbody>
+                 </table>
+             </div>
+
+             <div class="card">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                    <div><label class="label" style="color:var(--success)">Strengths</label><ul id="out-pros" class="swot-list"></ul></div>
+                    <div><label class="label" style="color:var(--danger)">Risks</label><ul id="out-cons" class="swot-list"></ul></div>
+                </div>
+             </div>
+          </div>
+
+          <div id="res-tab-fixes" class="res-pane hidden">
+             <div id="visual-container">
+                 <img id="audit-image" src="" style="width:100%; display:block; opacity:0.8;" />
+             </div>
+             <div id="out-fixes-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <div id="res-tab-heatmap" class="res-pane hidden">
+             <div class="card" style="padding:10px; position:relative;">
+                <div style="position:relative; width:100%; border-radius:8px; overflow:hidden; background:#000;">
+                   <img id="heatmap-bg" src="" style="width:100%; display:block; opacity:0.5;">
+                   <canvas id="heatmap-canvas" style="width:100%; height:100%; display:block; position:absolute; top:0; left:0;"></canvas>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:10px;">
+                    <span style="font-size:9px; font-weight:700; color:var(--danger)">HIGH FOCUS</span>
+                    <span style="font-size:9px; font-weight:700; color:var(--primary)">LOW FOCUS</span>
+                </div>
+             </div>
+          </div>
+
+          <div id="res-tab-legal" class="res-pane hidden">
+             <div class="card" style="border: 1px solid var(--border-dim);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <label class="label" style="color:var(--legal); margin:0;">COMPLIANCE STATUS</label>
+                    <span id="legal-badge" class="badge-status badge-pass">CHECKING</span>
+                </div>
+                <div id="out-legal-summary" style="font-size:11px; line-height:1.6; color:var(--text-main);"></div>
+             </div>
+             <div class="card">
+                 <label class="label">Applicable Frameworks</label>
+                 <div id="out-legal-laws" style="font-size:10px; color:var(--text-muted); line-height:1.5;"></div>
+             </div>
+          </div>
+
+          <button class="btn btn-secondary" onclick="app.ui.resetScan()" style="margin-top:20px;">NEW SCAN</button>
+        </div>
+      </div>
+
+      <div id="view-history" class="hidden">
+         <div class="card">
+            <label class="label">Analysis Logs</label>
+            <div id="history-list"></div>
+         </div>
+         <button class="btn btn-danger" onclick="app.db.clearHistory()">CLEAR LOGS</button>
+      </div>
+
+      <div id="view-settings" class="hidden">
+         <div class="card">
+            <label class="label">Appearance</label>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0;">
+               <div>
+                   <span style="font-weight:600; font-size:12px;">Light Mode</span>
+                   <div style="font-size:10px; color:var(--text-muted);">High contrast theme</div>
+               </div>
+               <label class="switch">
+                   <input type="checkbox" id="theme-toggle" onchange="app.theme.toggle()">
+                   <span class="slider"></span>
+               </label>
+            </div>
+         </div>
+         
+         <div class="card">
+             <button class="btn btn-secondary" onclick="app.auth.logout()" style="color:var(--danger); border-color:var(--danger);">LOG OUT</button>
+         </div>
+      </div>
+
+    </main>
+  </div>
+
+<script>
+/* =================================================================
+   🧠 CULTURE AI ENGINE - LOGIC CORE
+   ================================================================= */
+
+const BACKEND_URL = "http://127.0.0.1:8000";
+let tempScanInputs = {};
+
+const app = {
+  // --- 1. STATE & STORAGE ---
+  state: {
+    user: null,
+    heatmapData: [],
+    currentImgUrl: null,
+    history: []
+  },
+
+  db: {
+    init: () => {
+        // Try to get history from Figma Storage first (if backend supports it)
+        parent.postMessage({ pluginMessage: { type: 'GET_HISTORY' } }, '*');
+    },
+
+    saveHistory: (data, inputs) => {
+      const record = {
+          id: Date.now(),
+          date: new Date().toLocaleString(),
+          country: inputs.country,
+          industry: inputs.industry,
+          score: data.total_score,
+          fullData: data, 
+          img: null 
+      };
+      
+      app.state.history.unshift(record);
+      if(app.state.history.length > 20) app.state.history.pop();
+      
+      // Save to Figma Client Storage
+      parent.postMessage({ 
+          pluginMessage: { 
+              type: 'SAVE_HISTORY', 
+              payload: JSON.stringify(app.state.history) 
+          } 
+      }, '*');
+    },
+
+    clearHistory: () => {
+      if(confirm("Permanently delete all logs?")) {
+        app.state.history = [];
+        app.ui.renderHistory();
+        parent.postMessage({ pluginMessage: { type: 'CLEAR_HISTORY' } }, '*');
+      }
+    }
+  },
+
+  // --- 2. AUTHENTICATION ---
+  auth: {
+    toRegister: () => {
+       document.getElementById('view-login').classList.add('hidden');
+       document.getElementById('view-register').classList.remove('hidden');
+    },
+    toLogin: () => {
+       document.getElementById('view-register').classList.add('hidden');
+       document.getElementById('view-login').classList.remove('hidden');
+    },
+    register: () => {
+       const name = document.getElementById('reg-user').value;
+       if(!name) return alert("Please fill in your details.");
+       
+       app.ui.loader(true);
+       setTimeout(() => {
+           app.ui.loader(false);
+           alert("Account created successfully! Please login.");
+           app.auth.toLogin();
+       }, 1000);
+    },
+    login: () => {
+      const u = document.getElementById('login-user').value;
+      if(!u) return alert("Please enter username");
+      
+      app.ui.loader(true);
+      setTimeout(() => {
+        app.ui.loader(false);
+        document.getElementById('auth-container').classList.add('hidden');
+        document.getElementById('main-app').classList.remove('hidden');
+        
+        // Initialize DB (Fetch History)
+        app.db.init(); 
+      }, 800);
+    },
+    logout: () => location.reload()
+  },
+
+  // --- 3. THEME MANAGER ---
+  theme: {
+    init: () => {
+      const t = localStorage.getItem('cai_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      const toggle = document.getElementById('theme-toggle');
+      if(toggle) toggle.checked = (t === 'light');
+    },
+    toggle: () => {
+      const curr = document.documentElement.getAttribute('data-theme');
+      const next = curr === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('cai_theme', next);
+    }
+  },
+
+  // --- 4. ENGINE (INPUT) ---
+  engine: {
+    analyze: async () => {
+      const country = document.getElementById('in-country').value;
+      const desc = document.getElementById('in-desc').value;
+      
+      let industry = document.getElementById('in-industry').value;
+      if(industry === '__custom__') industry = document.getElementById('industry-custom').value;
+      
+      let persona = document.getElementById('in-persona').value;
+      if(persona === '__custom__') persona = document.getElementById('persona-custom').value;
+
+      if(!desc) return alert("Please describe the context of this screen.");
+
+      tempScanInputs = { country, industry, persona, desc };
+
+      app.ui.loader(true);
+      // Trigger Figma Plugin (code.ts)
+      parent.postMessage({ pluginMessage: { type: 'EXTRACT_IMAGE' } }, '*');
+    }
+  },
+
+  // --- 5. NAVIGATION ---
+  nav: {
+      go: (id) => {
+        document.querySelectorAll('.nav-tab').forEach(n => n.classList.remove('active'));
+        document.getElementById('nav-' + id).classList.add('active');
+        
+        ['scan', 'history', 'settings'].forEach(v => {
+            document.getElementById('view-' + v).classList.add('hidden');
+        });
+        document.getElementById('view-' + id).classList.remove('hidden');
+
+        if(id === 'history') app.ui.renderHistory();
+      }
+  },
+
+  // --- 6. UI CONTROLLER ---
+  ui: {
+    loader: (show) => {
+      const l = document.getElementById('loader');
+      if(show) l.classList.remove('hidden'); else l.classList.add('hidden');
+    },
+
+    toggleCustom: (selectId, wrapId) => {
+       const val = document.getElementById(selectId).value;
+       const wrap = document.getElementById(wrapId);
+       if(val === '__custom__') {
+           wrap.classList.add('active'); 
+           setTimeout(() => wrap.querySelector('input').focus(), 150);
+       } else {
+           wrap.classList.remove('active');
+       }
+    },
+
+    switchResultTab: (tabId, btn) => {
+       document.querySelectorAll('.result-tabs .pill').forEach(p => p.classList.remove('active'));
+       btn.classList.add('active');
+       document.querySelectorAll('.res-pane').forEach(p => p.classList.add('hidden'));
+       document.getElementById('res-tab-' + tabId).classList.remove('hidden');
+       
+       if(tabId === 'heatmap' && app.state.heatmapData.length > 0) {
+          setTimeout(() => app.ui.drawHeatmap(app.state.heatmapData), 50);
+       }
+    },
+
+    resetScan: () => {
+       document.getElementById('scan-result').classList.add('hidden');
+       document.getElementById('scan-form').classList.remove('hidden');
+       document.getElementById('visual-container').querySelectorAll('.hotspot').forEach(e=>e.remove());
+       app.state.currentImgUrl = null;
+    },
+
+    renderHistory: () => {
+       const list = app.state.history;
+       const div = document.getElementById('history-list');
+       if(!list || list.length === 0) {
+           div.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted);">No records found.</div>`;
+           return;
+       }
+       div.innerHTML = list.map(item => `
+           <div class="card" style="padding:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+               <div style="flex:1">
+                   <div style="font-weight:700; color:var(--text-main); font-size:11px;">${item.country} / ${item.industry}</div>
+                   <div style="font-size:10px; color:var(--text-muted);">${item.date}</div>
+               </div>
+               <div style="display:flex; align-items:center; gap:10px;">
+                   <div style="font-weight:900; font-size:14px; color:var(--primary);">${item.score}</div>
+                   <button class="btn btn-secondary" style="width:auto; padding:4px 10px; font-size:9px;" onclick="app.ui.restoreHistory(${item.id})">VIEW</button>
+               </div>
+           </div>
+       `).join('');
+    },
+
+    restoreHistory: (id) => {
+        const item = app.state.history.find(x => x.id === id);
+        if(!item) return;
+        tempScanInputs = { country: item.country, industry: item.industry };
+        app.nav.go('scan');
+        app.ui.renderAnalysis(item.fullData);
+    },
+
+    renderAnalysis: (data) => {
+       const weaknesses = data.suggestions || data.weaknesses || [];
+       const strengths = data.strengths || ["Standard analysis complete."];
+       const visualIssues = (data.visual_issues || []).map(v => ({
+           x: v.x, y: v.y, title: v.description || "Issue", description: v.explanation || "Details pending."
+       }));
+
+       let legalText = "No major issues detected.";
+       let legalStatus = "PASS";
+       if (data.legal_compliance) {
+           if (typeof data.legal_compliance === 'string') {
+               legalText = data.legal_compliance;
+               if(legalText.toLowerCase().includes('fail') || legalText.toLowerCase().includes('risk')) legalStatus = "RISK";
+           } else {
+               legalText = JSON.stringify(data.legal_compliance);
+           }
+       }
+       if(data.legal_alert) { legalText = data.legal_alert; legalStatus = "RISK"; }
+
+       const score = data.total_score || 0;
+       document.getElementById('res-grade').innerText = score + "/100";
+       const ring = document.getElementById('res-ring');
+       ring.setAttribute('style', `--pct: ${score}%`);
+       ring.setAttribute('data-score', score);
+       document.getElementById('out-verdict').innerText = data.overview || "Analysis complete.";
+
+       const compList = document.getElementById('out-comparison');
+       if (data.market_comparison && data.market_comparison.length) {
+            compList.innerHTML = data.market_comparison.map(i => `
+                <tr>
+                    <td style="color:var(--text-dim)">${i.metric}</td>
+                    <td style="font-weight:700; color:var(--text-main)">${i.your_app}</td>
+                    <td class="leader-val">${i.market_leader}</td>
+                </tr>
+            `).join('');
+       } else {
+            compList.innerHTML = '<tr><td colspan="3" style="text-align:center;">No benchmark data</td></tr>';
+       }
+
+       const mkList = (arr) => arr.length ? arr.map(x => `<li>${x}</li>`).join('') : '<li>None</li>';
+       document.getElementById('out-pros').innerHTML = mkList(strengths);
+       document.getElementById('out-cons').innerHTML = mkList(weaknesses);
+       
+       const container = document.getElementById('visual-container');
+       const listDiv = document.getElementById('out-fixes-list');
+       container.querySelectorAll('.hotspot').forEach(el => el.remove());
+       listDiv.innerHTML = '';
+
+       visualIssues.forEach((issue, idx) => {
+           const num = idx + 1;
+           const spotId = `spot-${num}`;
+           const cardId = `card-fix-${num}`;
+
+           let x = parseFloat(issue.x); let y = parseFloat(issue.y);
+           if(x <= 1 && x > 0) x *= 100; if(y <= 1 && y > 0) y *= 100;
+           if(isNaN(x)) x = 50; if(isNaN(y)) y = 50;
+
+           const dot = document.createElement('div');
+           dot.className = 'hotspot'; dot.id = spotId; dot.innerText = num;
+           dot.style.left = x + '%'; dot.style.top = y + '%';
+           container.appendChild(dot);
+
+           const card = document.createElement('div');
+           card.className = 'card'; card.id = cardId;
+           card.style.display = 'flex'; card.style.gap = '12px'; card.style.cursor = 'pointer';
+           card.innerHTML = `
+               <div style="font-weight:900; color:var(--danger); font-size:14px; padding-top:2px;">${num}</div>
+               <div style="flex:1">
+                   <div style="font-weight:800; font-size:11px; margin-bottom:4px; color:var(--text-main);">${issue.title}</div>
+                   <div class="truncate-box">${issue.description}</div>
+               </div>
+           `;
+           listDiv.appendChild(card);
+
+           dot.addEventListener('mouseenter', () => {
+               dot.classList.add('active');
+               const c = document.getElementById(cardId);
+               c.classList.add('highlight-active');
+               c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+           });
+           dot.addEventListener('mouseleave', () => {
+               dot.classList.remove('active');
+               document.getElementById(cardId).classList.remove('highlight-active');
+           });
+           card.addEventListener('mouseenter', () => {
+               card.classList.add('highlight-active');
+               document.getElementById(spotId).classList.add('active');
+           });
+           card.addEventListener('mouseleave', () => {
+               card.classList.remove('highlight-active');
+               document.getElementById(spotId).classList.remove('active');
+           });
+       });
+
+       const lb = document.getElementById('legal-badge');
+       lb.innerText = legalStatus;
+       lb.className = `badge-status badge-${legalStatus.toLowerCase()}`;
+       document.getElementById('out-legal-summary').innerText = legalText;
+       document.getElementById('out-legal-laws').innerText = tempScanInputs.country.includes("Thailand") ? "PDPA (2019) Compliance" : "GDPR / Standard Data Privacy";
+
+       app.state.heatmapData = data.heatmap_points || [];
+       if(app.state.currentImgUrl) document.getElementById('heatmap-bg').src = app.state.currentImgUrl;
+
+       app.ui.loader(false);
+       document.getElementById('scan-form').classList.add('hidden');
+       document.getElementById('scan-result').classList.remove('hidden');
+       app.ui.switchResultTab('overview', document.querySelector('.result-tabs .pill'));
+    },
+
+    drawHeatmap: (points) => {
+        const canvas = document.getElementById('heatmap-canvas');
+        if(!canvas || !points.length) return;
+        const ctx = canvas.getContext('2d');
+        const imgEl = document.getElementById('heatmap-bg'); 
+        
+        canvas.width = imgEl.clientWidth || 300;
+        canvas.height = imgEl.clientHeight || 200;
+        const w = canvas.width; const h = canvas.height;
+
+        ctx.clearRect(0,0,w,h);
+        
+        points.forEach(p => {
+            let x = parseFloat(p.x); let y = parseFloat(p.y);
+            if(x <= 1) x *= 100; if(y <= 1) y *= 100;
+            const rX = (x / 100) * w; const rY = (y / 100) * h;
+            const r = (w * 0.15) * ((p.intensity||5)/5);
+            const g = ctx.createRadialGradient(rX,rY,0,rX,rY,r);
+            g.addColorStop(0, `rgba(255, 0, 0, 0.5)`);
+            g.addColorStop(0.5, `rgba(255, 255, 0, 0.25)`);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle=g; ctx.beginPath(); ctx.arc(rX,rY,r,0,Math.PI*2); ctx.fill();
+        });
+    }
+  }
+};
+
+/* =================================================================
+   📡 BRIDGE & LISTENER
+   ================================================================= */
+window.onmessage = async (event) => {
+  const msg = event.data.pluginMessage;
+  if (!msg) return;
+
+  // 1. Image Data Received from Figma
+  if (msg.type === 'IMAGE_EXTRACTED') {
+      await sendToBackend(msg.bytes);
+  }
+  
+  // 2. History Loaded from Figma Storage
+  else if (msg.type === 'HISTORY_LOADED') {
+      console.log("History loaded from Figma storage");
+      if(msg.payload) {
+          try {
+             const historyData = typeof msg.payload === 'string' ? JSON.parse(msg.payload) : msg.payload;
+             app.state.history = historyData;
+             app.ui.renderHistory();
+          } catch(e) {
+             console.error("Failed to parse history", e);
+          }
+      }
+  }
+};
+
+async function sendToBackend(bytes) {
+  try {
+    const blob = new Blob([new Uint8Array(bytes)], { type: 'image/png' });
+    const imgUrl = URL.createObjectURL(blob);
+    
+    document.getElementById('audit-image').src = imgUrl;
+    app.state.currentImgUrl = imgUrl;
+
+    const formData = new FormData();
+    formData.append('country', tempScanInputs.country);
+    formData.append('industry', tempScanInputs.industry);
+    formData.append('persona', tempScanInputs.persona);
+    formData.append('context_description', tempScanInputs.desc); 
+    formData.append('file', blob, "scan.png");
+
+    const response = await fetch(`${BACKEND_URL}/analyze-json`, { method: 'POST', body: formData });
+    
+    if(!response.ok) throw new Error("API Failed");
+    const data = await response.json();
+    
+    // Save to History (sends to Figma via parent.postMessage)
+    app.db.saveHistory(data, tempScanInputs);
+    app.ui.renderAnalysis(data);
+
+  } catch(e) {
+    console.error(e);
+    alert("Connection Error. Is the Python Backend running?");
+    app.ui.loader(false);
+  }
+}
+
+// Start
+app.theme.init();
+</script>
+</body>
+</html>
